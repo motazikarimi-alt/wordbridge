@@ -3,239 +3,276 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WordBridge offers document typing, PDF to Word conversion, and translation services.">
-  <title>WordBridge | Professional Document Services</title>
+  <meta name="theme-color" content="#0d1020">
+  <meta name="description" content="WordBridge connects people with professional translation, social media, typing and office support services.">
+  <title>WordBridge | Services Without Borders</title>
   <style>
-    :root {
-      --navy: #101b32;
-      --blue: #3478f6;
-      --light: #f4f7fc;
-      --ink: #17233b;
-      --muted: #64748b;
-      --white: #fff;
-      --line: #e3e9f3;
+    :root{
+      --bg:#f7f8fc;--ink:#15182a;--muted:#697087;--navy:#0d1020;--navy2:#171b35;
+      --purple:#7657f6;--purple2:#a18cff;--cyan:#4edbd0;--line:#e8eaf2;--white:#fff;
+      --shadow:0 22px 65px rgba(24,25,55,.10);--radius:22px
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--light);
-      line-height: 1.6;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(1160px,92%);margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(13,16,32,.91);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff}
+    .brand{display:flex;align-items:center;gap:11px;font-size:1.35rem;font-weight:850;letter-spacing:-.7px;white-space:nowrap}
+    .brand-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),#4b9efb);box-shadow:0 8px 24px #7657f655;font-weight:900}
+    .brand span:last-child{color:#9c8aff}
+    .navlinks{display:flex;align-items:center;gap:29px;color:#c8cbe0;font-size:.92rem}
+    .navlinks a:hover{color:#fff}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .lang{border:1px solid #454963;background:transparent;color:#fff;border-radius:10px;padding:8px 10px;cursor:pointer}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:12px 19px;background:linear-gradient(135deg,var(--purple),#5a7df8);color:#fff;font-weight:750;box-shadow:0 10px 24px #7657f633;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px #7657f655}
+    .menu-btn{display:none;background:none;border:1px solid #454963;color:#fff;border-radius:10px;padding:8px 11px;font-size:1.15rem}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 38%,#343066 0%,transparent 34%),radial-gradient(ellipse at 12% 90%,#1b3154 0%,transparent 36%),linear-gradient(125deg,#0d1020,#171a35 58%,#11182d);color:#fff;padding:94px 0 100px}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff12;border-radius:50%;right:-140px;top:-220px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:58px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid #ffffff25;background:#ffffff0d;color:#d9d3ff;border-radius:99px;font-size:.75rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 13px var(--cyan)}
+    h1{font-size:clamp(2.8rem,6vw,5.1rem);line-height:1.02;letter-spacing:-3px;margin:23px 0 19px;max-width:700px}
+    h1 .accent{background:linear-gradient(90deg,#a995ff,#5ce0d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{font-size:1.08rem;color:#c3c7dc;max-width:570px;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:31px}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:1px solid #ffffff38;border-radius:12px;color:#fff;font-weight:700;background:#ffffff08}
+    .btn-outline:hover{background:#ffffff14}
+    .trustline{display:flex;align-items:center;gap:12px;margin-top:35px;color:#aeb4cb;font-size:.84rem}
+    .trust-dots{display:flex}
+    .trust-dots i{width:27px;height:27px;margin-left:-6px;border:2px solid #171a35;border-radius:50%;background:linear-gradient(135deg,#a18cff,#4edbd0)}
+    .trust-dots i:first-child{margin-left:0}
+    .visual{position:relative;min-height:420px;display:grid;place-items:center}
+    .orb{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#a69aff 0%,#7657f6 28%,#333b85 60%,#10172d 78%);filter:drop-shadow(0 30px 65px #0008);opacity:.92}
+    .orb:before,.orb:after{content:"";position:absolute;inset:28px;border:1px solid #ffffff55;border-radius:42% 58% 61% 39% / 42% 40% 60% 58%;transform:rotate(35deg)}
+    .orb:after{inset:58px;transform:rotate(-28deg);border-color:#6ce6dd88}
+    .orbit{position:absolute;width:440px;height:180px;border:1px solid #a99aff70;border-radius:50%;transform:rotate(-28deg)}
+    .orbit.two{width:430px;height:220px;transform:rotate(52deg);border-color:#4edbd066}
+    .float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #ffffff2b;border-radius:16px;background:#ffffff14;backdrop-filter:blur(14px);box-shadow:0 18px 45px #0003}
+    .float-card strong{display:block;font-size:.88rem}.float-card small{color:#c6c9dc;font-size:.72rem}
+    .float-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff1c;color:#b9adff;font-size:1.1rem}
+    .fc1{top:40px;right:0}.fc2{bottom:46px;left:-8px}.fc3{bottom:12px;right:8px}
+    section{padding:86px 0}
+    .section-kicker{text-align:center;color:var(--purple);font-size:.76rem;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}
+    .section-title{text-align:center;font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-1.5px;margin:10px 0 12px}
+    .section-sub{text-align:center;max-width:620px;margin:0 auto;color:var(--muted)}
+    .services{padding-top:78px}
+    .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:42px}
+    .service-card{position:relative;overflow:hidden;min-height:245px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px 22px;box-shadow:0 8px 28px #1c245008;transition:transform .22s,box-shadow .22s,border-color .22s}
+    .service-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:#d8d0ff}
+    .service-card:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#8b75ff0b;right:-55px;bottom:-55px}
+    .service-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.45rem;background:linear-gradient(135deg,#eeeaff,#e8fbfa);margin-bottom:23px}
+    .service-card h3{font-size:1.12rem;margin:0 0 8px;letter-spacing:-.3px}
+    .service-card p{font-size:.9rem;color:var(--muted);margin:0 0 19px}
+    .learn{font-size:.84rem;font-weight:800;color:var(--purple)}
+    .why{background:#fff;border-top:1px solid #eff0f5;border-bottom:1px solid #eff0f5}
+    .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center;margin-top:38px}
+    .why-panel{padding:34px;border-radius:25px;background:linear-gradient(145deg,#11152c,#22234b);color:#fff;position:relative;overflow:hidden;min-height:310px}
+    .why-panel:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff22;border-radius:50%;right:-70px;bottom:-100px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+    .mini-label{color:#a99aff;font-size:.75rem;font-weight:800;letter-spacing:1.3px}
+    .why-panel h3{font-size:2rem;line-height:1.15;max-width:340px;margin:17px 0}
+    .why-panel p{color:#c0c4d8;max-width:350px}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .feature{display:flex;gap:13px}
+    .check{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#eeeaff;color:var(--purple);font-weight:900}
+    .feature h4{margin:0 0 5px;font-size:.98rem}.feature p{margin:0;color:var(--muted);font-size:.87rem}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+    .step{padding:25px;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .step-no{font-size:.76rem;font-weight:900;letter-spacing:1px;color:var(--purple)}
+    .step h3{margin:12px 0 7px;font-size:1.08rem}.step p{margin:0;color:var(--muted);font-size:.9rem}
+    .cta-band{padding:0 0 86px}
+    .cta-inner{position:relative;overflow:hidden;padding:48px 50px;border-radius:25px;color:#fff;background:linear-gradient(115deg,#30245e,#5141a3 55%,#245f79);display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .cta-inner:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff22;border-radius:50%;right:20%;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+    .cta-inner h2{position:relative;z-index:1;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:0 0 8px}.cta-inner p{position:relative;z-index:1;color:#dedafa;margin:0}
+    .cta-inner .btn{position:relative;z-index:1;background:#fff;color:#392b7b;white-space:nowrap;box-shadow:none}
+    .order{background:#fff;border-top:1px solid #eff0f5}
+    .form-wrap{max-width:760px;margin:38px auto 0;background:#f8f9fd;border:1px solid var(--line);border-radius:22px;padding:30px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 17px}
+    label{display:block;margin:13px 0 7px;font-size:.88rem;font-weight:750}
+    input,select,textarea{width:100%;padding:13px 14px;border:1px solid #dfe3ed;border-radius:11px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7657f61c}
+    textarea{min-height:120px;resize:vertical}
+    .full{grid-column:1/-1}
+    .form-note{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+    #preview{display:none;white-space:pre-wrap;background:#eeedff;border:1px solid #d8d0ff;border-radius:12px;padding:15px;margin-top:17px;color:#32256f;font-size:.9rem}
+    footer{background:#0d1020;color:#aeb3c8;padding:48px 0 24px}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:30px}
+    .footer-brand p{max-width:330px;color:#939ab4;font-size:.88rem}
+    .footer-links{display:flex;gap:55px}.footer-col strong{display:block;color:#fff;margin-bottom:12px}.footer-col a{display:block;color:#aeb3c8;font-size:.88rem;margin:7px 0}.footer-col a:hover{color:#fff}
+    .copyright{border-top:1px solid #ffffff18;padding-top:20px;text-align:center;font-size:.8rem;color:#858da8}
+    [dir="rtl"] body{text-align:right}
+    [dir="rtl"] .navlinks,[dir="rtl"] .nav-actions,[dir="rtl"] .hero-actions,[dir="rtl"] .trustline,[dir="rtl"] .footer-top{direction:rtl}
+    [dir="rtl"] .service-card:after{right:auto;left:-55px}
+    @media(max-width:950px){.hero-grid{grid-template-columns:1fr  .85fr;gap:25px}.service-grid{grid-template-columns:repeat(2,1fr)}.why-grid{gap:35px}.navlinks{gap:16px}}
+    @media(max-width:720px){
+      .nav{height:70px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 4%;background:#11152b;flex-direction:column;align-items:flex-start;border-top:1px solid #ffffff15}.navlinks.open{display:flex}
+      .nav-actions{gap:8px}.nav-cta{display:none}.hero{padding:65px 0 55px}.hero-grid{grid-template-columns:1fr}.visual{min-height:310px;margin-top:5px}.orb{width:240px;height:240px}.orbit{width:320px;height:130px}.orbit.two{width:310px;height:160px}.fc1{top:8px;right:0}.fc2{bottom:24px;left:0}.fc3{bottom:0;right:0}
+      h1{letter-spacing:-1.8px}.why-grid{grid-template-columns:1fr}.features{gap:20px}.steps{grid-template-columns:1fr}.cta-inner{padding:34px 25px;align-items:flex-start;flex-direction:column}.footer-top{flex-direction:column}.footer-links{gap:40px;flex-wrap:wrap}
     }
-    .wrap { width: min(1100px, 92%); margin: auto; }
-    header {
-      background: var(--navy);
-      color: var(--white);
-      padding: 18px 0;
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .logo { font-size: 1.55rem; font-weight: 800; letter-spacing: -.7px; }
-    .logo span { color: #78a7ff; }
-    nav { display: flex; gap: 22px; flex-wrap: wrap; }
-    nav a { color: #dbe7ff; text-decoration: none; font-size: .95rem; }
-    nav a:hover { color: white; }
-    .hero {
-      background: linear-gradient(125deg, #101b32 0%, #183b70 65%, #2459a8 100%);
-      color: white;
-      padding: 82px 0 76px;
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
-    .eyebrow {
-      display: inline-block; color: #bcd3ff; background: #ffffff14;
-      border: 1px solid #ffffff2b; border-radius: 99px; padding: 6px 13px;
-      font-size: .78rem; font-weight: 700; letter-spacing: 1px;
-    }
-    h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; margin: 18px 0; letter-spacing: -1.8px; }
-    .hero p { color: #d5e2fa; max-width: 590px; font-size: 1.08rem; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-    .btn {
-      display: inline-block; border: 0; border-radius: 10px; padding: 12px 19px;
-      background: var(--blue); color: white; text-decoration: none; font-weight: 700; cursor: pointer;
-    }
-    .btn.secondary { background: transparent; border: 1px solid #9dbbfa; }
-    .hero-card {
-      background: #ffffff12; border: 1px solid #ffffff30; border-radius: 20px;
-      padding: 25px; box-shadow: 0 18px 50px #07142b55;
-    }
-    .hero-card .big-icon { font-size: 3.2rem; }
-    .hero-card h3 { margin: 8px 0 4px; }
-    .hero-card p { margin: 0; font-size: .92rem; }
-    section { padding: 65px 0; }
-    .section-head { text-align: center; max-width: 650px; margin: 0 auto 32px; }
-    .section-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 8px; }
-    .section-head p { color: var(--muted); margin: 0; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .service {
-      background: white; border: 1px solid var(--line); border-radius: 16px;
-      padding: 25px; box-shadow: 0 8px 25px #18345b08;
-    }
-    .service .icon { font-size: 2rem; }
-    .service h3 { margin: 12px 0 7px; }
-    .service p { color: var(--muted); margin: 0; font-size: .95rem; }
-    .order-area { background: white; }
-    .form-box {
-      max-width: 720px; margin: auto; background: var(--light); border: 1px solid var(--line);
-      border-radius: 18px; padding: 26px;
-    }
-    label { display: block; font-weight: 700; margin: 14px 0 6px; }
-    input, select, textarea {
-      width: 100%; padding: 12px 13px; border: 1px solid #cfd8e6; border-radius: 9px;
-      font: inherit; background: white; color: var(--ink);
-    }
-    textarea { min-height: 110px; resize: vertical; }
-    input:focus, select:focus, textarea:focus { outline: 3px solid #3478f633; border-color: var(--blue); }
-    .note { color: var(--muted); font-size: .84rem; margin-top: 10px; }
-    #result {
-      display: none; margin-top: 18px; padding: 15px; background: #eaf2ff;
-      border: 1px solid #bfd3ff; border-radius: 10px; white-space: pre-wrap;
-    }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
-    .about-panel { background: #e8effb; border-radius: 18px; padding: 28px; }
-    .about-panel strong { color: #1c55b0; }
-    footer { background: var(--navy); color: #c5d2e8; padding: 25px 0; text-align: center; font-size: .9rem; }
-    footer strong { color: white; }
-    @media (max-width: 760px) {
-      .hero-grid, .about-grid { grid-template-columns: 1fr; }
-      .hero { padding: 58px 0; }
-      .hero-card { max-width: 420px; }
-      .cards { grid-template-columns: 1fr; }
-      nav { gap: 12px; }
-    }
-    @media (max-width: 430px) {
-      .nav { align-items: flex-start; flex-direction: column; }
-      nav { font-size: .88rem; }
-      .form-box { padding: 18px; }
-    }
+    @media(max-width:480px){.service-grid{grid-template-columns:1fr}.service-card{min-height:0}.features{grid-template-columns:1fr}.form-wrap{padding:20px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.brand{font-size:1.18rem}.brand-mark{width:33px;height:33px}.hero-copy{font-size:1rem}.visual{min-height:285px}.float-card{padding:10px 12px}.fc1{right:-4px}.fc2{left:-4px}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="logo">Word<span>Bridge.</span></div>
-      <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#order">Order</a>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="WordBridge home"><span class="brand-mark">W</span><span>Word<span>Bridge.</span></span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#home" data-en="Home" data-fa="خانه">Home</a>
+        <a href="#services" data-en="Services" data-fa="خدمات">Services</a>
+        <a href="#about" data-en="Why WordBridge" data-fa="چرا وردبریج">Why WordBridge</a>
+        <a href="#process" data-en="How it works" data-fa="نحوه کار">How it works</a>
+        <a href="#order" data-en="Contact" data-fa="تماس">Contact</a>
       </nav>
+      <div class="nav-actions">
+        <button class="lang" id="langBtn" type="button" aria-label="Switch language">دری</button>
+        <a class="nav-cta" href="#order" data-en="Get started ↗" data-fa="شروع کنید ↗">Get started ↗</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="wrap hero-grid">
+      <div class="container hero-grid">
         <div>
-          <span class="eyebrow">YOUR DIGITAL DOCUMENT PARTNER</span>
-          <h1>Clear documents.<br>Work made easier.</h1>
-          <p>Reliable help with document typing, PDF to Word conversion, and translation. Tell us what you need and we’ll review your request.</p>
-          <div class="actions">
-            <a class="btn" href="#order">Request a service</a>
-            <a class="btn secondary" href="#services">Explore services</a>
+          <span class="eyebrow" data-en="A WORLD OF SERVICES, CONNECTED" data-fa="دنیایی از خدمات، در یک ارتباط">A WORLD OF SERVICES, CONNECTED</span>
+          <h1><span data-en="Great work" data-fa="کارهای بزرگ">Great work</span><br><span class="accent" data-en="starts here." data-fa="از اینجا آغاز می‌شود.">starts here.</span></h1>
+          <p class="hero-copy" data-en="Find dependable support for your everyday business needs. From translation to social media and document services, move your ideas forward with WordBridge." data-fa="برای نیازهای کاری و روزمره خود پشتیبانی قابل اعتماد پیدا کنید. از ترجمه تا مدیریت شبکه‌های اجتماعی و خدمات اسناد، با وردبریج ایده‌های خود را پیش ببرید.">Find dependable support for your everyday business needs. From translation to social media and document services, move your ideas forward with WordBridge.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#services" data-en="Explore services ↗" data-fa="مشاهده خدمات ↗">Explore services ↗</a>
+            <a class="btn-outline" href="#order" data-en="Request a service" data-fa="درخواست خدمات">Request a service</a>
+          </div>
+          <div class="trustline"><span class="trust-dots"><i></i><i></i><i></i></span><span data-en="Clear communication. Thoughtful service. Better results." data-fa="ارتباط روشن، خدمات دقیق و نتیجه بهتر.">Clear communication. Thoughtful service. Better results.</span></div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="orbit"></div><div class="orbit two"></div><div class="orb"></div>
+          <div class="float-card fc1"><span class="float-icon">✦</span><span><strong data-en="Creative support" data-fa="پشتیبانی خلاقانه">Creative support</strong><small data-en="Ideas into action" data-fa="تبدیل ایده به عمل">Ideas into action</small></span></div>
+          <div class="float-card fc2"><span class="float-icon">文</span><span><strong data-en="Language services" data-fa="خدمات زبانی">Language services</strong><small data-en="Words that connect" data-fa="واژه‌هایی برای ارتباط">Words that connect</small></span></div>
+          <div class="float-card fc3"><span class="float-icon">↗</span><span><strong data-en="Work made simpler" data-fa="کار ساده‌تر">Work made simpler</strong><small data-en="One step at a time" data-fa="قدم به قدم">One step at a time</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-kicker" data-en="WHAT WE DO" data-fa="خدمات ما">WHAT WE DO</div>
+        <h2 class="section-title" data-en="The right support for your next step." data-fa="پشتیبانی مناسب برای قدم بعدی شما.">The right support for your next step.</h2>
+        <p class="section-sub" data-en="Explore our four core service areas, designed to make work clearer, easier and more productive." data-fa="با چهار بخش اصلی خدمات ما آشنا شوید؛ خدماتی برای آسان‌تر، روشن‌تر و پربازده‌تر ساختن کارها.">Explore our four core service areas, designed to make work clearer, easier and more productive.</p>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">🌐</div><h3 data-en="Translation" data-fa="ترجمه">Translation</h3><p data-en="Clear, carefully reviewed translation between Dari, Persian and English." data-fa="ترجمه روشن و بازبینی‌شده میان زبان‌های دری، فارسی و انگلیسی.">Clear, carefully reviewed translation between Dari, Persian and English.</p><a class="learn" href="#order" data-en="Request translation ↗" data-fa="درخواست ترجمه ↗">Request translation ↗</a></article>
+          <article class="service-card"><div class="service-icon">📱</div><h3 data-en="Social Media Management" data-fa="مدیریت شبکه‌های اجتماعی">Social Media Management</h3><p data-en="Organize your page, plan posts and keep your social presence consistent." data-fa="صفحه خود را منظم کنید، برای پست‌ها برنامه بسازید و حضور آنلاین خود را مدیریت کنید.">Organize your page, plan posts and keep your social presence consistent.</p><a class="learn" href="#order" data-en="Explore this service ↗" data-fa="مشاهده این خدمت ↗">Explore this service ↗</a></article>
+          <article class="service-card"><div class="service-icon">⌨️</div><h3 data-en="Typing Services" data-fa="خدمات تایپ">Typing Services</h3><p data-en="Accurate typing and clean formatting for documents in multiple languages." data-fa="تایپ دقیق و تنظیم مرتب اسناد به زبان‌های مختلف.">Accurate typing and clean formatting for documents in multiple languages.</p><a class="learn" href="#order" data-en="Request typing ↗" data-fa="درخواست تایپ ↗">Request typing ↗</a></article>
+          <article class="service-card"><div class="service-icon">📁</div><h3 data-en="Office Services" data-fa="امور اداری">Office Services</h3><p data-en="Practical document formatting, file organization and everyday office support." data-fa="تنظیم اسناد، دسته‌بندی فایل‌ها و پشتیبانی امور اداری روزمره.">Practical document formatting, file organization and everyday office support.</p><a class="learn" href="#order" data-en="Explore office support ↗" data-fa="درخواست امور اداری ↗">Explore office support ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="about">
+      <div class="container">
+        <div class="section-kicker" data-en="THE WORDBRIDGE DIFFERENCE" data-fa="تفاوت وردبریج">THE WORDBRIDGE DIFFERENCE</div>
+        <h2 class="section-title" data-en="A smoother way to get things done." data-fa="راهی ساده‌تر برای انجام کارها.">A smoother way to get things done.</h2>
+        <div class="why-grid">
+          <div class="why-panel"><span class="mini-label" data-en="BUILT AROUND YOUR NEEDS" data-fa="بر اساس نیازهای شما">BUILT AROUND YOUR NEEDS</span><h3 data-en="Good work begins with clear communication." data-fa="کار خوب با ارتباط روشن آغاز می‌شود.">Good work begins with clear communication.</h3><p data-en="Tell us what you need. We review the details and discuss the scope, price and delivery time before work begins." data-fa="نیاز خود را توضیح دهید. پیش از آغاز کار، جزئیات، هزینه و زمان تحویل را بررسی و هماهنگ می‌کنیم.">Tell us what you need. We review the details and discuss the scope, price and delivery time before work begins.</p></div>
+          <div class="features">
+            <div class="feature"><span class="check">✓</span><div><h4 data-en="Clear expectations" data-fa="توافق روشن">Clear expectations</h4><p data-en="Agree on the task and delivery details before starting." data-fa="پیش از شروع، درباره کار و زمان تحویل توافق می‌کنیم.">Agree on the task and delivery details before starting.</p></div></div>
+            <div class="feature"><span class="check">✓</span><div><h4 data-en="Careful attention" data-fa="دقت در جزئیات">Careful attention</h4><p data-en="We value accuracy, presentation and useful results." data-fa="دقت، ظاهر مناسب و نتیجه کاربردی برای ما مهم است.">We value accuracy, presentation and useful results.</p></div></div>
+            <div class="feature"><span class="check">✓</span><div><h4 data-en="Simple process" data-fa="روند ساده">Simple process</h4><p data-en="A straightforward way to describe what you need." data-fa="به‌آسانی توضیح دهید که به چه خدمتی نیاز دارید.">A straightforward way to describe what you need.</p></div></div>
+            <div class="feature"><span class="check">✓</span><div><h4 data-en="Human communication" data-fa="ارتباط انسانی">Human communication</h4><p data-en="Questions and details are discussed directly." data-fa="پرسش‌ها و جزئیات به‌صورت مستقیم هماهنگ می‌شوند.">Questions and details are discussed directly.</p></div></div>
           </div>
         </div>
-        <div class="hero-card">
-          <div class="big-icon" aria-hidden="true">🌐</div>
-          <h3>WordBridge Services</h3>
-          <p>Careful document work, clear communication, and service with attention to detail.</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-kicker" data-en="HOW IT WORKS" data-fa="نحوه کار">HOW IT WORKS</div>
+        <h2 class="section-title" data-en="Three simple steps." data-fa="سه قدم ساده.">Three simple steps.</h2>
+        <p class="section-sub" data-en="A clear process from your first message to the agreed service." data-fa="یک روند روشن از نخستین درخواست تا انجام خدمت مورد توافق.">A clear process from your first message to the agreed service.</p>
+        <div class="steps">
+          <article class="step"><span class="step-no">01 / REQUEST</span><h3 data-en="Tell us what you need" data-fa="نیاز خود را بگویید">Tell us what you need</h3><p data-en="Choose a service and describe your project with the important details." data-fa="خدمت موردنظر را انتخاب کنید و جزئیات مهم پروژه را بنویسید.">Choose a service and describe your project with the important details.</p></article>
+          <article class="step"><span class="step-no">02 / CONFIRM</span><h3 data-en="Review the details" data-fa="بررسی جزئیات">Review the details</h3><p data-en="We discuss the scope, price and expected delivery time with you." data-fa="درباره محدوده کار، هزینه و زمان مورد انتظار با شما هماهنگ می‌کنیم.">We discuss the scope, price and expected delivery time with you.</p></article>
+          <article class="step"><span class="step-no">03 / DELIVER</span><h3 data-en="Move your work forward" data-fa="کار خود را پیش ببرید">Move your work forward</h3><p data-en="Once everything is agreed, the service can get underway." data-fa="پس از توافق بر جزئیات، انجام خدمت آغاز می‌شود.">Once everything is agreed, the service can get underway.</p></article>
         </div>
       </div>
     </section>
 
-    <section id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Our Services</h2>
-          <p>Choose the service that best matches your project.</p>
-        </div>
-        <div class="cards">
-          <article class="service">
-            <div class="icon" aria-hidden="true">⌨️</div>
-            <h3>Document Typing</h3>
-            <p>Neatly type documents and organize text in editable files.</p>
-          </article>
-          <article class="service">
-            <div class="icon" aria-hidden="true">📄</div>
-            <h3>PDF to Word</h3>
-            <p>Convert PDF documents into editable Word files and check the formatting.</p>
-          </article>
-          <article class="service">
-            <div class="icon" aria-hidden="true">🌍</div>
-            <h3>Translation</h3>
-            <p>Translation requests for selected languages, subject to availability and review.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    <div class="cta-band"><div class="container"><div class="cta-inner"><div><h2 data-en="Ready to make your next task easier?" data-fa="آماده‌اید کار بعدی خود را آسان‌تر کنید؟">Ready to make your next task easier?</h2><p data-en="Tell WordBridge what you are working on." data-fa="به وردبریج بگویید روی چه کاری کار می‌کنید.">Tell WordBridge what you are working on.</p></div><a class="btn" href="#order" data-en="Start a request ↗" data-fa="ثبت درخواست ↗">Start a request ↗</a></div></div></div>
 
-    <section id="about">
-      <div class="wrap about-grid">
-        <div>
-          <h2>Simple, careful, and clear.</h2>
-          <p>WordBridge is an independent document-services project. We aim to make everyday document tasks easier through careful work and straightforward communication.</p>
-        </div>
-        <div class="about-panel">
-          <p><strong>Our process</strong></p>
-          <p>1. Send your request.</p>
-          <p>2. We review the task and confirm the price and delivery time.</p>
-          <p>3. Work begins after the details are agreed.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="order-area" id="order">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Request a Service</h2>
-          <p>Describe your project. This demo form does not send or save your information yet.</p>
-        </div>
-        <form class="form-box" id="orderForm">
-          <label for="customer">Your name</label>
-          <input id="customer" name="customer" autocomplete="name" required placeholder="Enter your name">
-
-          <label for="email">Email address</label>
-          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-
-          <label for="service">Service needed</label>
-          <select id="service" name="service" required>
-            <option value="">Select a service</option>
-            <option>Document Typing</option>
-            <option>PDF to Word</option>
-            <option>Translation</option>
-          </select>
-
-          <label for="details">Project details</label>
-          <textarea id="details" name="details" required placeholder="Describe the document, language, page count, and any special requirements."></textarea>
-
-          <button class="btn" type="submit">Preview my request</button>
-          <p class="note">Please do not enter passwords, bank details, identity numbers, or confidential information.</p>
-          <div id="result" role="status" aria-live="polite"></div>
+    <section class="order" id="order">
+      <div class="container">
+        <div class="section-kicker" data-en="LET'S TALK" data-fa="با ما در تماس شوید">LET'S TALK</div>
+        <h2 class="section-title" data-en="Tell us about your project." data-fa="درباره پروژه خود برای ما بنویسید.">Tell us about your project.</h2>
+        <p class="section-sub" data-en="Share a few details and prepare your service request." data-fa="چند جزئیات را بنویسید و درخواست خدمات خود را آماده کنید.">Share a few details and prepare your service request.</p>
+        <form class="form-wrap" id="orderForm">
+          <div class="form-grid">
+            <div><label for="customer" data-en="Your name" data-fa="نام شما">Your name</label><input id="customer" required autocomplete="name" placeholder="Your name"></div>
+            <div><label for="email" data-en="Email address" data-fa="آدرس ایمیل">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+            <div class="full"><label for="service" data-en="Service you need" data-fa="خدمت موردنیاز">Service you need</label><select id="service" required><option value="" data-en="Choose a service" data-fa="یک خدمت انتخاب کنید">Choose a service</option><option>Translation</option><option>Social Media Management</option><option>Typing Services</option><option>Office Services</option></select></div>
+            <div class="full"><label for="details" data-en="Project details" data-fa="جزئیات پروژه">Project details</label><textarea id="details" required placeholder="Briefly describe what you need..."></textarea></div>
+            <div class="full"><button class="btn" type="submit" data-en="Preview request ↗" data-fa="پیش‌نمایش درخواست ↗">Preview request ↗</button><p class="form-note" data-en="This is currently a website preview. Your request is not sent or stored. Do not enter passwords, payment details or sensitive personal information." data-fa="این بخش فعلاً پیش‌نمایش سایت است و درخواست شما ارسال یا ذخیره نمی‌شود. رمز عبور، اطلاعات پرداخت یا اطلاعات شخصی حساس را وارد نکنید.">This is currently a website preview. Your request is not sent or stored. Do not enter passwords, payment details or sensitive personal information.</p><div id="preview" role="status" aria-live="polite"></div></div>
+          </div>
         </form>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap"><strong>WordBridge.</strong> · Independent document services · <span id="year"></span></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">W</span><span>Word<span>Bridge.</span></span></a><p data-en="Connecting people with practical services and thoughtful support. Your next step starts here." data-fa="پیوند دادن افراد با خدمات کاربردی و پشتیبانی دقیق. قدم بعدی شما از اینجا آغاز می‌شود.">Connecting people with practical services and thoughtful support. Your next step starts here.</p></div>
+        <div class="footer-links">
+          <div class="footer-col"><strong data-en="Explore" data-fa="بخش‌ها">Explore</strong><a href="#services" data-en="Services" data-fa="خدمات">Services</a><a href="#about" data-en="About us" data-fa="درباره ما">About us</a><a href="#process" data-en="How it works" data-fa="نحوه کار">How it works</a></div>
+          <div class="footer-col"><strong data-en="Get in touch" data-fa="ارتباط با ما">Get in touch</strong><a href="#order" data-en="Request a service" data-fa="درخواست خدمات">Request a service</a><a href="#home" data-en="Back to top ↑" data-fa="بازگشت به بالا ↑">Back to top ↑</a></div>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> WordBridge. <span data-en="All rights reserved." data-fa="تمامی حقوق محفوظ است.">All rights reserved.</span></div>
+    </div>
   </footer>
-
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('orderForm').addEventListener('submit', function (event) {
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+    let language = 'en';
+    const langBtn = document.getElementById('langBtn');
+    function setLanguage(next) {
+      language = next;
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === 'fa' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-en][data-fa]').forEach(el => {
+        el.textContent = el.dataset[next];
+      });
+      langBtn.textContent = next === 'en' ? 'دری' : 'EN';
+      document.getElementById('customer').placeholder = next === 'en' ? 'Your name' : 'نام شما';
+      document.getElementById('email').placeholder = next === 'en' ? 'you@example.com' : 'you@example.com';
+      document.getElementById('details').placeholder = next === 'en' ? 'Briefly describe what you need...' : 'به‌طور کوتاه توضیح دهید به چه خدمتی نیاز دارید...';
+      const options = document.querySelectorAll('#service option');
+      const labels = next === 'en'
+        ? ['Choose a service','Translation','Social Media Management','Typing Services','Office Services']
+        : ['یک خدمت انتخاب کنید','ترجمه','مدیریت شبکه‌های اجتماعی','خدمات تایپ','امور اداری'];
+      options.forEach((option, i) => { option.textContent = labels[i]; option.value = i === 0 ? '' : (next === 'en' ? labels[i] : ['','Translation','Social Media Management','Typing Services','Office Services'][i]); });
+    }
+    langBtn.addEventListener('click', () => setLanguage(language === 'en' ? 'fa' : 'en'));
+
+    document.getElementById('orderForm').addEventListener('submit', event => {
       event.preventDefault();
       const name = document.getElementById('customer').value.trim();
       const email = document.getElementById('email').value.trim();
-      const service = document.getElementById('service').value;
+      const service = document.getElementById('service').selectedOptions[0].textContent;
       const details = document.getElementById('details').value.trim();
-      const result = document.getElementById('result');
-      result.textContent =
-        'Request preview (not sent):\\n' +
-        'Name: ' + name + '\\n' +
-        'Email: ' + email + '\\n' +
-        'Service: ' + service + '\\n' +
-        'Details: ' + details;
-      result.style.display = 'block';
+      const box = document.getElementById('preview');
+      box.textContent = (language === 'en' ? 'REQUEST PREVIEW (NOT SENT)\\n' : 'پیش‌نمایش درخواست (ارسال نشده)\\n') +
+        (language === 'en' ? 'Name: ' : 'نام: ') + name + '\\n' +
+        (language === 'en' ? 'Email: ' : 'ایمیل: ') + email + '\\n' +
+        (language === 'en' ? 'Service: ' : 'خدمت: ') + service + '\\n' +
+        (language === 'en' ? 'Details: ' : 'جزئیات: ') + details;
+      box.style.display = 'block';
     });
   </script>
 </body>
